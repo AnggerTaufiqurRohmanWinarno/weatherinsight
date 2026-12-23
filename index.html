@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard analisis cuaca historis Purwokerto tahun 2025 menggunakan data Open-Meteo.">
+  <meta name="theme-color" content="#10243b">
+  <title>Weather Analytics | Purwokerto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Weather Analytics beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M8.2 21.7a6.2 6.2 0 0 1 1.2-12.3A8.2 8.2 0 0 1 25 12.2a5 5 0 0 1-.5 9.5H8.2Z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m12 25 1.5 2.2M19 25l1.5 2.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-name">weather<span>insight</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="live-indicator"><i></i> DATA TERHUBUNG</span>
+        <span class="topbar-date" id="topbarDate">Memuat tanggal...</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> WEATHER DATA ANALYTICS</p>
+          <h1>Memahami Pola Cuaca<br><span>Purwokerto</span></h1>
+          <p class="hero-description">Eksplorasi data historis suhu, curah hujan, kelembapan, dan kondisi cuaca sepanjang tahun 2025.</p>
+          <div class="hero-meta">
+            <span class="meta-chip"><span class="meta-icon">⌖</span> Purwokerto, Jawa Tengah</span>
+            <span class="meta-chip"><span class="meta-icon">◷</span> 1 Januari – 31 Desember 2025</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun-glow"></div><div class="sun"></div>
+          <div class="cloud cloud-back"></div>
+          <div class="cloud cloud-front"><span></span><span></span><span></span></div>
+          <div class="rain rain-one"></div><div class="rain rain-two"></div><div class="rain rain-three"></div>
+          <div class="hero-art-label"><strong>Weather</strong><span>Historical overview</span></div>
+        </div>
+      </section>
+
+      <section class="section-heading">
+        <div><p class="section-kicker">RINGKASAN DATA</p><h2>Ikhtisar cuaca</h2></div>
+        <div class="data-period" id="dataPeriod">Menyiapkan data historis...</div>
+      </section>
+
+      <section class="kpi-grid" aria-label="Ringkasan indikator cuaca">
+        <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Suhu rata-rata</span><span class="kpi-icon icon-temp">°C</span></div><div class="kpi-value" id="kpiAvgTemp">—</div><div class="kpi-foot">Rata-rata suhu harian</div></article>
+        <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Suhu maksimum</span><span class="kpi-icon icon-max">↑</span></div><div class="kpi-value" id="kpiMaxTemp">—</div><div class="kpi-foot">Suhu tertinggi tercatat</div></article>
+        <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Total curah hujan</span><span class="kpi-icon icon-rain">↘</span></div><div class="kpi-value" id="kpiRain">—</div><div class="kpi-foot">Akumulasi presipitasi</div></article>
+        <article class="kpi-card"><div class="kpi-top"><span class="kpi-label">Kelembapan rata-rata</span><span class="kpi-icon icon-humidity">%</span></div><div class="kpi-value" id="kpiHumidity">—</div><div class="kpi-foot">Kelembapan relatif harian</div></article>
+      </section>
+
+      <section class="control-row">
+        <div class="control-copy"><span class="control-dot"></span><span id="statusText">Menghubungkan ke Open-Meteo...</span></div>
+        <div class="control-actions">
+          <label class="filter-label" for="monthFilter">Periode</label>
+          <select id="monthFilter" disabled>
+            <option value="all">Semua bulan</option>
+            <option value="0">Januari</option><option value="1">Februari</option><option value="2">Maret</option><option value="3">April</option>
+            <option value="4">Mei</option><option value="5">Juni</option><option value="6">Juli</option><option value="7">Agustus</option>
+            <option value="8">September</option><option value="9">Oktober</option><option value="10">November</option><option value="11">Desember</option>
+          </select>
+          <button class="button button-quiet" id="refreshButton" type="button" disabled><span class="refresh-icon">↻</span> Perbarui</button>
+          <button class="button button-primary" id="downloadButton" type="button" disabled><span>↓</span> Unduh CSV</button>
+        </div>
+      </section>
+
+      <section class="charts-grid" aria-label="Visualisasi data cuaca">
+        <article class="chart-card chart-wide">
+          <div class="chart-header"><div><p class="chart-kicker">TEMPERATUR</p><h3>Tren suhu harian</h3><p class="chart-subtitle" id="temperatureSubtitle">Rata-rata, maksimum, dan minimum suhu</p></div><span class="chart-tag">LINE CHART</span></div>
+          <div class="chart-wrap chart-wrap-tall"><canvas id="temperatureChart" aria-label="Grafik tren suhu" role="img"></canvas></div>
+        </article>
+        <article class="chart-card">
+          <div class="chart-header"><div><p class="chart-kicker">PRESIPITASI</p><h3>Curah hujan</h3><p class="chart-subtitle" id="rainSubtitle">Akumulasi curah hujan</p></div><span class="chart-tag">BAR CHART</span></div>
+          <div class="chart-wrap"><canvas id="rainChart" aria-label="Grafik curah hujan" role="img"></canvas></div>
+        </article>
+        <article class="chart-card">
+          <div class="chart-header"><div><p class="chart-kicker">KONDISI ATMOSFER</p><h3>Distribusi kondisi cuaca</h3><p class="chart-subtitle">Jumlah hari berdasarkan kategori cuaca</p></div><span class="chart-tag">DOUGHNUT</span></div>
+          <div class="chart-wrap chart-wrap-doughnut"><canvas id="weatherChart" aria-label="Diagram distribusi kondisi cuaca" role="img"></canvas></div>
+          <div class="weather-legend" id="weatherLegend"></div>
+        </article>
+      </section>
+
+      <section class="insight-section" aria-labelledby="insightHeading">
+        <div class="section-heading insight-heading">
+          <div><p class="section-kicker">ANALISIS OTOMATIS</p><h2 id="insightHeading">Insight cuaca per bulan</h2></div>
+          <span class="insight-period" id="insightPeriod">12 bulan</span>
+        </div>
+        <div class="insight-grid" id="insightGrid" aria-live="polite">
+          <article class="insight-empty">Insight bulanan akan ditampilkan setelah data berhasil dimuat.</article>
+        </div>
+      </section>
+
+      <section class="table-section">
+        <div class="section-heading table-heading"><div><p class="section-kicker">DATASET</p><h2>Pratinjau data cuaca</h2></div><span class="table-count" id="tableCount">0 baris</span></div>
+        <div class="table-card"><div class="table-scroll"><table>
+          <thead><tr><th>Tanggal</th><th>Kondisi cuaca</th><th>Suhu rata-rata</th><th>Curah hujan</th><th>Kelembapan</th><th>Angin maks.</th></tr></thead>
+          <tbody id="weatherTableBody"><tr><td colspan="6" class="empty-cell">Menunggu data dari sumber...</td></tr></tbody>
+        </table></div><div class="table-note">Menampilkan maksimal 10 catatan terbaru pada periode yang dipilih.</div></div>
+      </section>
+
+      <section class="source-card">
+        <div class="source-icon">↗</div>
+        <div class="source-copy">
+          <strong>Sumber dan metodologi data</strong>
+          <p>Data cuaca historis diambil otomatis dari Open-Meteo Historical Weather API. Dataset berbasis reanalisis cuaca, bukan pengukuran langsung dari satu stasiun cuaca.</p>
+          <a id="apiEndpointLink" href="https://archive-api.open-meteo.com/v1/archive" target="_blank" rel="noopener noreferrer">Buka endpoint data Open-Meteo <span>↗</span></a>
+          <small>Dokumentasi: <a href="https://open-meteo.com/en/docs/historical-weather-api" target="_blank" rel="noopener noreferrer">Historical Weather API</a> · Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> · CC BY 4.0</small>
+        </div>
+        <div class="source-badge">PUBLIC DATA</div>
+      </section>
+    </main>
+    <footer class="footer"><span>WEATHERINSIGHT <span class="footer-dot">•</span> DATA VISUALIZATION PROJECT</span><span>Built with HTML, CSS, JavaScript & Chart.js</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

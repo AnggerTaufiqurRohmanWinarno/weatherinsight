@@ -173,7 +173,7 @@ Aplikasi dapat diakses melalui browser desktop maupun perangkat mobile tanpa pro
 
 **Program Studi:** S1 Informatika  
 **Fakultas:** Fakultas Informatika  
-**Universitas:** Telkom University  
+**Universitas:** Telkom University Purwokerto  
 **Mata Kuliah:** Visualisasi Data
 
 ---

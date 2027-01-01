@@ -171,7 +171,7 @@ Aplikasi dapat diakses melalui browser desktop maupun perangkat mobile tanpa pro
 | 3 | Mansyuroh | 2311102234 |
 | 4 | Dwi Hesti Ariani | 2311102094 |
 
-**Program Studi:** S1 Informatika  
+**Program Studi:** S1 Teknik Informatika  
 **Fakultas:** Fakultas Informatika  
 **Universitas:** Telkom University Purwokerto  
 **Mata Kuliah:** Visualisasi Data
